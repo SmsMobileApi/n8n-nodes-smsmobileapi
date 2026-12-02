@@ -37,6 +37,7 @@ test('send chooses the API default mobile when no SID is selected and keeps the 
   const body = new URLSearchParams(request.body);
   assert.equal(request.method, 'POST');
   assert.equal(request.url, 'https://api.smsmobileapi.com/sendsms/');
+  assert.equal(request.headers['X-SMSMobileAPI-Integration'], 'n8n');
   assert.equal(body.get('apikey'), 'test-secret');
   assert.equal(body.get('sIdentifiant'), null);
   assert.equal(body.get('port'), null);
@@ -65,6 +66,7 @@ test('received SMS trigger baselines existing events, then emits one new SMS wit
   assert.deepEqual(output[0].map((item) => item.json.guid), ['new']);
   assert.equal(await SmsMobileApiTrigger.prototype.poll.call(context), null);
   assert.equal(context.requests.every((request) => request.url.endsWith('/getsms/')), true);
+  assert.equal(context.requests.every((request) => request.headers['X-SMSMobileAPI-Integration'] === 'n8n'), true);
   assert.equal(context.requests.every((request) => request.qs.sIdentifiantPhone === 'phone-2'), true);
   assert.equal(context.requests.every((request) => !request.qs.onlyunread), true);
 });
