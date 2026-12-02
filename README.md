@@ -14,7 +14,9 @@ Connect your own Android mobile to [SMSMobileAPI](https://smsmobileapi.com/) and
 
 ## Install
 
-On a self-hosted n8n instance, open **Settings → Community nodes → Install**, enter `n8n-nodes-smsmobileapi`, and confirm. Follow your n8n administrator's policy for community nodes. Availability in n8n Cloud's built-in node search requires n8n's separate verification process.
+In **n8n Cloud**, search for **SMSMobileAPI** in the node picker. Both **SMSMobileAPI** and **SMSMobileAPI Trigger** are published there.
+
+On a self-hosted n8n instance, open **Settings → Community nodes → Install**, enter `n8n-nodes-smsmobileapi`, and confirm. Follow your n8n administrator's policy for community nodes.
 
 ## Credentials
 
