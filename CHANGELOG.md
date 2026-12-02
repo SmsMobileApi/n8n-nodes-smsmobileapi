@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 — 2026-12-02
+
+- Identify requests from the official n8n nodes so SMSMobileAPI can show aggregate integration usage in the Webmaster console.
+- Keep SMS content, phone numbers and API keys out of the usage counters.
+
 ## 0.1.1 — 2026-11-26
 
 - Publish the same tested nodes through GitHub Actions with npm provenance.
