@@ -76,7 +76,7 @@ export async function smsMobileApiRequest(
       ? {
         method,
         url: API_BASE + path,
-        headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+        headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded', 'X-SMSMobileAPI-Integration': 'n8n' },
         body: new URLSearchParams(parametersWithKey).toString(),
         json: false,
         timeout: 30000,
@@ -84,7 +84,7 @@ export async function smsMobileApiRequest(
       : {
         method,
         url: API_BASE + path,
-        headers: { Accept: 'application/json' },
+        headers: { Accept: 'application/json', 'X-SMSMobileAPI-Integration': 'n8n' },
         qs: parametersWithKey,
         json: false,
         timeout: 30000,

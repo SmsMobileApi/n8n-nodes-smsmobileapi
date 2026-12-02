@@ -26,6 +26,8 @@ On a self-hosted n8n instance, open **Settings → Community nodes → Install**
 
 The node uses HTTPS. The SMS send operation puts the key in the POST form body. The existing read endpoints require the key in the query string; avoid copying execution URLs into logs or public workflows. Do not put API keys directly in node fields.
 
+The node identifies its requests as n8n so SMSMobileAPI can count aggregate API usage by account, operation and day. These counters do not store message content, phone numbers or API keys. Polling checks count as API requests even when they find no new events.
+
 ## Actions
 
 ### Send SMS
